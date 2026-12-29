@@ -6,6 +6,31 @@ All notable changes to `phil/expenses-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-29
+
+**When upgrading**: run the migration that the next `doctrine:migrations:diff` writes **before** the new code answers.
+It adds two columns to `phil_expense_claim`, brings the keys to `utf8mb4_bin` on MySQL and MariaDB, and keeps every row.
+See [Upgrading from 0.1](doc/installation.md#upgrading-from-01).
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+- `doctrine/dbal` moves from the development requirements to the requirements: the listener of the keys reads its
+  platforms. The ORM already installs it.
+- Accepts `phil/ddd-bundle` 0.6, the minor version its main branch opens, as well as 0.5.
+
+### Security
+
+- **Migration.** A line added, or a receipt detached, while the claim was being submitted no longer escapes the policy:
+  a claim of 50 $ could be submitted at 5,050 $ with one approval, no receipt and nothing in its journal. `ExpenseClaim`
+  has a version, which its lines and receipts move: the second flush throws Doctrine's `OptimisticLockException`. See
+  [Two requests at once](doc/expenses.md#two-requests-at-once).
+- On MySQL and MariaDB, the export of the data of `ann` no longer holds the claims of `Ann`: these columns set no
+  collation, so that they folded case and accents. `BinaryKeysListener` gives them `utf8mb4_bin`.
+- The claims of a person are never read under an identifier that differs by final spaces only, which `utf8mb4_bin`
+  ignores.
+
 ## 0.1.0-alpha - 2026-12-18
 
 ### Added

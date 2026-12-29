@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9dc250f6bc266b43a0a079cf7bb1fab954d4a54a329767e07899d617d1a293ef -->
+<!-- phil-dev source-sha256=3a6339c1a23a66377fb9fe0e1eef8eb718e0f45abaec1bbbde0214c55fb801f9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `phil/expenses-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : exécutez la migration que le prochain `doctrine:migrations:diff` écrit **avant** que le nouveau
+code réponde. Elle ajoute deux colonnes à `phil_expense_claim`, amène les clés à `utf8mb4_bin` sur MySQL et MariaDB, et
+garde chaque ligne. Voir [Mise à niveau depuis 0.1](doc/fr/installation.md#mise-à-niveau-depuis-01).
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+- `doctrine/dbal` passe des dépendances de développement aux dépendances : l'écouteur des clés lit ses plateformes.
+  L'ORM l'installe déjà.
+- Accepte `phil/ddd-bundle` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.
+
+### Sécurité
+
+- **Migration.** Une ligne ajoutée, ou un reçu détaché, pendant la soumission de la note n'échappe plus à la politique :
+  une note de 50 $ pouvait être soumise à 5 050 $ avec une seule approbation, sans reçu et sans rien dans son journal.
+  `ExpenseClaim` a une version, que ses lignes et ses reçus font avancer : le second `flush` lève
+  l'`OptimisticLockException` de Doctrine. Voir [Deux requêtes à la fois](doc/fr/expenses.md#deux-requêtes-à-la-fois).
+- Sur MySQL et MariaDB, l'export des données d'`ann` ne contient plus les demandes d'`Ann` : ces colonnes ne fixaient
+  aucune collation, si bien qu'elles ignoraient la casse et les accents. `BinaryKeysListener` leur donne `utf8mb4_bin`.
+- Les demandes d'une personne ne sont jamais lues sous un identifiant qui ne diffère que par des espaces finales, que
+  `utf8mb4_bin` ignore.
 
 ## 0.1.0-alpha - 2026-12-18
 
