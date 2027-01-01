@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3a6339c1a23a66377fb9fe0e1eef8eb718e0f45abaec1bbbde0214c55fb801f9 -->
+<!-- phil-dev source-sha256=ae126ab1e1360392317d94119db6848e6a4eed0b64acfdac2a807e423364684a -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,12 @@
 Tous les changements notables de `phil/expenses-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2027-01-01
+
+### Modifié
+
+- Accepte `phil/ddd-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.5 et 0.6.
 
 ## 0.2.0-alpha - 2026-12-29
 

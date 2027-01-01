@@ -6,6 +6,12 @@ All notable changes to `phil/expenses-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2027-01-01
+
+### Changed
+
+- Accepts `phil/ddd-bundle` 0.7, the minor version its main branch opens, as well as 0.5 and 0.6.
+
 ## 0.2.0-alpha - 2026-12-29
 
 **When upgrading**: run the migration that the next `doctrine:migrations:diff` writes **before** the new code answers.
